@@ -3,7 +3,7 @@ package {
     author "Brendan Hansen" 
     url "git://onyxlang.io/repo/stb_image" 
     description "stb_image.h binding for Onyx" 
-    version "0.0.9" 
+    version "0.0.10" 
 }
 
 config {
