@@ -1,6 +1,6 @@
 package stb_image
 
-use core { cptr, os, libc }
+use core.libc
 use runtime
 
 #local {
@@ -13,6 +13,7 @@ use runtime
 }
 
 #if runtime.platform.Supports_Files {
+    use core.os
     load_image :: (path: str, desired_channels := 0) -> (pixels: [&] u8, x: i32, y: i32, channels: i32) {
         file_data := os.get_contents(path)
         defer delete(&file_data)
@@ -23,7 +24,8 @@ use runtime
 }
 
 load_from_memory :: (buf: [] u8, desired_channels := 0) -> (pixels: [&] u8, x: i32, y: i32, channels: i32) {
-    pixels = stbi_load_from_memory(buf.data, buf.length, &x, &y, &channels, desired_channels)
+    if buf.count == 0 || desired_channels < 0 || desired_channels > 4 do return
+    pixels = stbi_load_from_memory(buf.data, buf.count, &x, &y, &channels, desired_channels)
     return
 }
 
